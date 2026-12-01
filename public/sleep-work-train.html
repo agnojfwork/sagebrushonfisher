@@ -414,12 +414,12 @@
 <!-- GALLERY -->
 <section class="sbf-gallery">
   <div class="sbf-gallery-grid" id="sbfGalleryGrid">
-    <div class="sbf-gallery-item sbf-big sbf-reveal" data-idx="0" style="background-image:url('https://www.coloradorockymountainretreats.com/sagebrushonfisher-imgs/sleep-work-train/swt.jpg')"></div>
-    <div class="sbf-gallery-item sbf-reveal" data-idx="1" style="background-image:url('https://www.coloradorockymountainretreats.com/sagebrushonfisher-imgs/sleep-work-train/swt%20(1).jpg')"></div>
-    <div class="sbf-gallery-item sbf-reveal" data-idx="3" style="background-image:url('https://www.coloradorockymountainretreats.com/sagebrushonfisher-imgs/sleep-work-train/swt%20(3).jpg')"></div>
-    <div class="sbf-gallery-item sbf-reveal" data-idx="6" style="background-image:url('https://www.coloradorockymountainretreats.com/sagebrushonfisher-imgs/sleep-work-train/swt%20(6).jpg')"></div>
-    <div class="sbf-gallery-item sbf-reveal" data-idx="9" style="background-image:url('https://www.coloradorockymountainretreats.com/sagebrushonfisher-imgs/sleep-work-train/swt%20(9).jpg')"></div>
-    <div class="sbf-gallery-item sbf-view-all sbf-reveal" data-idx="11" style="background-image:url('https://www.coloradorockymountainretreats.com/sagebrushonfisher-imgs/sleep-work-train/swt%20(11).jpg')">
+    <div class="sbf-gallery-item sbf-big sbf-reveal" data-idx="0" style="background-image:url('/images/sleep-work-train/swt.jpg')"></div>
+    <div class="sbf-gallery-item sbf-reveal" data-idx="1" style="background-image:url('/images/sleep-work-train/swt%20(1).jpg')"></div>
+    <div class="sbf-gallery-item sbf-reveal" data-idx="3" style="background-image:url('/images/sleep-work-train/swt%20(3).jpg')"></div>
+    <div class="sbf-gallery-item sbf-reveal" data-idx="6" style="background-image:url('/images/sleep-work-train/swt%20(6).jpg')"></div>
+    <div class="sbf-gallery-item sbf-reveal" data-idx="9" style="background-image:url('/images/sleep-work-train/swt%20(9).jpg')"></div>
+    <div class="sbf-gallery-item sbf-view-all sbf-reveal" data-idx="11" style="background-image:url('/images/sleep-work-train/swt%20(11).jpg')">
       <div class="sbf-view-all-overlay">
         <span class="sbf-view-all-count">+9</span>
         <span class="sbf-view-all-label">View All Photos</span>
@@ -523,7 +523,7 @@
     var currentIdx = 0;
 
     // FULL IMAGE LIST — all 15 photos (swt.jpg + swt (1) through swt (14))
-    var base = 'https://www.coloradorockymountainretreats.com/sagebrushonfisher-imgs/sleep-work-train/';
+    var base = '/images/sleep-work-train/';
     var imgUrls = [base + 'swt.jpg'];
     for(var n = 1; n <= 14; n++){
       imgUrls.push(base + 'swt%20(' + n + ').jpg');
