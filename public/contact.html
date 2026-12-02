@@ -207,6 +207,25 @@
   }
   .sbf-footer a{color:#e03616 !important;text-decoration:none}
 
+
+  /* CONTACT POP-UP FORM */
+  .sbf-modal[hidden]{display:none !important}
+  .sbf-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,15,50,.72);overflow-y:auto}
+  .sbf-modal-dialog{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fbf8f3;padding:42px;border:1px solid rgba(0,15,50,.12);border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+  .sbf-modal-close{position:absolute;right:16px;top:12px;width:40px;height:40px;border:0;background:transparent;color:#000f32;font-size:30px;line-height:1;cursor:pointer}
+  .sbf-modal-title{margin:0 35px 10px 0;color:#000f32;font-family:'Fraunces',serif;font-size:clamp(30px,5vw,42px);font-weight:400;line-height:1.1}
+  .sbf-modal-intro{margin:0 0 24px;color:#3a4868;font-size:14px;line-height:1.6}
+  .sbf-form-field{margin:0 0 18px;text-align:left}
+  .sbf-form-field label{display:block;margin-bottom:7px;color:#000f32;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .sbf-form-field input,.sbf-form-field textarea{display:block;width:100%;min-height:48px;padding:13px 14px;border:1px solid rgba(0,15,50,.22);border-radius:3px;background:#fff;color:#000f32;font:14px 'Inter',sans-serif}
+  .sbf-form-field textarea{min-height:110px;resize:vertical}
+  .sbf-form-field input:focus,.sbf-form-field textarea:focus{outline:2px solid rgba(224,54,22,.2);border-color:#e03616}
+  .sbf-submit{display:block;width:100%;padding:16px 24px;border:1px solid #e03616;border-radius:50px;background:#e03616;color:#fbf8f3;cursor:pointer;font:600 12px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  .sbf-submit:hover{background:#000f32;border-color:#000f32}
+  .sbf-modal-note{margin:14px 0 0;text-align:center;color:#68718a;font-size:12px}
+  .sbf-honeypot{position:absolute!important;left:-5000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+  @media(max-width:600px){.sbf-modal-dialog{padding:34px 22px 26px}}
+
   /* RESPONSIVE */
   @media (max-width:900px){
     .sbf-hero{padding:60px 6vw 40px}
@@ -303,29 +322,72 @@
 
 </div>
 
+
+<!-- STANDALONE CONTACT POP-UP -->
+<div class="sbf-modal" id="sbfContactModal" role="dialog" aria-modal="true" aria-labelledby="sbfContactModalTitle" hidden>
+  <div class="sbf-modal-dialog">
+    <button type="button" class="sbf-modal-close" id="sbfClosePopup" aria-label="Close contact form">&times;</button>
+    <div class="sbf-eyebrow">Send a Message</div>
+    <h2 class="sbf-modal-title" id="sbfContactModalTitle">Let's talk.</h2>
+    <p class="sbf-modal-intro">Fill out the form below and we'll get back to you.</p>
+    <!-- Replace YOUR_EMAIL@example.com with the recipient's email address.
+         FormSubmit sends a one-time activation email to that address. -->
+    <form action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST">
+      <input type="hidden" name="_subject" value="New Sagebrush on Fisher website enquiry">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="sbf-honeypot" tabindex="-1" autocomplete="off">
+      <div class="sbf-form-field">
+        <label for="sbfContactName">Enter Your Name</label>
+        <input id="sbfContactName" type="text" name="name" placeholder="Your name" autocomplete="name" required>
+      </div>
+      <div class="sbf-form-field">
+        <label for="sbfContactEmail">Enter Your Email</label>
+        <input id="sbfContactEmail" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+      </div>
+      <div class="sbf-form-field">
+        <label for="sbfContactMessage">Message</label>
+        <textarea id="sbfContactMessage" name="message" placeholder="How can we help?" required></textarea>
+      </div>
+      <button class="sbf-submit" type="submit">Send It Now</button>
+      <p class="sbf-modal-note">We respond within an hour.</p>
+    </form>
+  </div>
+</div>
+
 <script>
+
   function sbfOpenPopup(e){
     if(e) e.preventDefault();
-    var popupId = 'box6c7aa7ae-4363-6771-5c19-1eec765c13d4';
-    var popup = document.getElementById(popupId);
-    if(popup){
-      popup.style.display = 'block';
-      popup.style.visibility = 'visible';
-      popup.style.opacity = '1';
-      popup.classList.add('cv-visible','cv-open','active','open');
-      popup.classList.remove('cv-hidden','hidden');
-      popup.setAttribute('aria-hidden','false');
-      return false;
-    }
-    var parentLayer = document.querySelector('[data-layer-id="' + popupId + '"]');
-    if(parentLayer){
-      parentLayer.style.display = 'block';
-      parentLayer.classList.add('active','open','visible');
-      return false;
-    }
-    window.location.hash = popupId;
+    var modal = document.getElementById('sbfContactModal');
+    if(!modal) return false;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var firstField = document.getElementById('sbfContactName');
+    if(firstField) firstField.focus();
     return false;
   }
+
+  function sbfClosePopup(){
+    var modal = document.getElementById('sbfContactModal');
+    if(!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  (function(){
+    var closeButton = document.getElementById('sbfClosePopup');
+    var modal = document.getElementById('sbfContactModal');
+    if(closeButton) closeButton.addEventListener('click', sbfClosePopup);
+    if(modal){
+      modal.addEventListener('click', function(event){
+        if(event.target === modal) sbfClosePopup();
+      });
+    }
+    document.addEventListener('keydown', function(event){
+      if(event.key === 'Escape' && modal && !modal.hidden) sbfClosePopup();
+    });
+  })();
 
   (function(){
     var toggle = document.getElementById('sbfMenuToggle');
