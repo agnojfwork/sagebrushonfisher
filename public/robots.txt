@@ -1,2 +1,2 @@
 User-agent: * Allow: /
-Sitemap: https://sagebrushonfisher.agnojf-work.workers.dev/sitemap.xml
+Sitemap: https://sagebrushonfisher.com/sitemap.xml
